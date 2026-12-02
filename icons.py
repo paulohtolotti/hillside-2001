@@ -32,8 +32,9 @@ def _o(c: str) -> str:
 
 
 def folder(c: str = "Y") -> str:
-    return (f'<path d="M1.5 3.5h4l1.5 1.5h7.5v8.5h-13z" fill="{C[c][1]}" stroke="{_o(c)}"/>'
-            f'<path d="M1.5 13.5l1.5-6.5h12l-1.5 6.5z" fill="url(#g{c})" stroke="{_o(c)}" stroke-linejoin="round"/>')
+    return (f'<path d="M.5 2.5h5l1.5 1.5h8.5v10.5H.5z" fill="{C[c][1]}" stroke="{_o(c)}" stroke-linejoin="round"/>'
+            f'<path d="M.5 14.5l2-8h13l-2 8z" fill="url(#g{c})" stroke="{_o(c)}" stroke-linejoin="round"/>'
+            '<path d="M3 7.5h11.5" stroke="#fff" opacity=".7"/>')
 
 
 def page(badge: str = "") -> str:
@@ -144,6 +145,112 @@ ICONS = {
     "win_restore": box("B", '<rect x="4" y="6.5" width="5.5" height="5" fill="none" stroke="#fff" stroke-width="1.1"/><path d="M6.5 6.5V4.5H12v5h-2.5" fill="none" stroke="#fff" stroke-width="1.1"/>'),
     "win_restore_off": box("I", '<rect x="4" y="6.5" width="5.5" height="5" fill="none" stroke="#fff" stroke-width="1.1"/><path d="M6.5 6.5V4.5H12v5h-2.5" fill="none" stroke="#fff" stroke-width="1.1"/>'),
 }
+
+ICONS.update({
+    "db": '<path d="M2.5 4v8c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5V4" fill="url(#gB)" stroke="#1B3F95"/>'
+          '<path d="M2.5 8c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5" fill="none" stroke="#1B3F95"/>'
+          '<ellipse cx="8" cy="4" rx="5.5" ry="2.5" fill="#BFD8FF" stroke="#1B3F95"/>',
+    "data": '<path d="M2.5 4v8c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5V4" fill="url(#gG)" stroke="#16761A"/>'
+            '<path d="M2.5 8c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5" fill="none" stroke="#16761A"/>'
+            '<ellipse cx="8" cy="4" rx="5.5" ry="2.5" fill="#C8F5A8" stroke="#16761A"/>',
+    "chip": '<path d="M5 1v14M8 1v14M11 1v14M1 5h14M1 8h14M1 11h14" stroke="#A87A10" stroke-width="1.4"/>'
+            '<rect x="3" y="3" width="10" height="10" rx="1.2" fill="#3A3A3A" stroke="#000"/>'
+            '<rect x="5.5" y="5.5" width="5" height="5" fill="url(#gY)"/>',
+    "code": box("B", '<path d="M6 4.5L3.5 8 6 11.5M10 4.5l2.5 3.5-2.5 3.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'),
+    "braces": box("P", '<path d="M6.5 4c-1.5 0-1.3 1.5-1.3 2.5S4.8 8 4 8c.8 0 1.2.5 1.2 1.5S5 12 6.5 12M9.5 4c1.5 0 1.3 1.5 1.3 2.5s.4 1.5 1.2 1.5c-.8 0-1.2.5-1.2 1.5s.2 2.5-1.3 2.5" fill="none" stroke="#fff" stroke-width="1.5"/>'),
+    "globe": ball("B") + '<path d="M4 5c1.5 0 2 1 3 1.5s0 2 1 2.5-1 3 0 4M10 3c0 1.5 2 1.5 2.5 3s-1 2-.5 3.5" fill="none" stroke="#3DB83D" stroke-width="1.6" stroke-linecap="round"/>',
+    "wrench": stroke2("M3.5 12.5l6-6", "#C9C6BA", "#5F5D55", 2.6)
+              + '<path d="M9 2.8a3.6 3.6 0 1 0 4.2 4.2l-2.3.4-1.9-1.9z" fill="url(#gS)" stroke="#5F5D55" stroke-linejoin="round"/>',
+    "picture": '<rect x="1.5" y="2.5" width="13" height="11" rx="1" fill="#fff" stroke="#5F5D55"/><rect x="3" y="4" width="10" height="8" fill="url(#gB)"/>'
+               '<path d="M3 12c2-3 5-3.5 10-2v2z" fill="#3DB83D"/><circle cx="11" cy="6" r="1.4" fill="#FFE27A"/>',
+    "window": '<rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="#fff" stroke="#0C2A7A"/>'
+              '<path d="M1.5 4a1.5 1.5 0 0 1 1.5-1.5h10a1.5 1.5 0 0 1 1.5 1.5v1.5h-13z" fill="url(#gB)" stroke="#0C2A7A"/>'
+              '<rect x="11" y="3.2" width="2.4" height="1.8" rx=".4" fill="#E0461B"/><path d="M4 8h8M4 10.5h5" stroke="#8FA3D6"/>',
+    "migrate": '<path d="M4.5 1.5l3.5 4H6v8.5H3V5.5H1z" fill="url(#gG)" stroke="#16761A" stroke-linejoin="round"/>'
+               '<path d="M11.5 14.5l3.5-4h-2V2h-3v8.5H8z" fill="url(#gB)" stroke="#1B3F95" stroke-linejoin="round"/>',
+    "lock": stroke2("M5 7.5V5a3 3 0 0 1 6 0v2.5", "#C9C6BA", "#5F5D55", 1.6)
+            + '<rect x="2.5" y="7" width="11" height="7.5" rx="1.2" fill="url(#gY)" stroke="#A87A10"/><path d="M8 9.5v2.5" stroke="#1A1A1A" stroke-width="1.6" stroke-linecap="round"/>',
+    "bubble": '<path d="M1.5 3.5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7l-3.5 3v-3a2 2 0 0 1-2-2z" fill="url(#gY)" stroke="#A87A10" stroke-linejoin="round"/>'
+              '<circle cx="5" cy="6.5" r="1" fill="#8B4A00"/><circle cx="8" cy="6.5" r="1" fill="#8B4A00"/><circle cx="11" cy="6.5" r="1" fill="#8B4A00"/>',
+    "sparkle": '<path d="M8 .8l1.9 5.3L15.2 8l-5.3 1.9L8 15.2l-1.9-5.3L.8 8l5.3-1.9z" fill="url(#gP)" stroke="#5E1E78" stroke-linejoin="round"/>',
+    "bolt": '<path d="M9.5 .8L2.8 9h4.6L6 15.2l7.2-8.7H8.6z" fill="url(#gY)" stroke="#A87A10" stroke-linejoin="round"/>',
+    "notebook": '<rect x="3.5" y="1.5" width="10" height="13" rx="1" fill="url(#gO)" stroke="#8B4A00"/>'
+                '<rect x="6" y="4" width="5.5" height="3" fill="#fff"/><path d="M2 4h3M2 8h3M2 12h3" stroke="#5F5D55" stroke-width="1.4"/>',
+    "pybadge": '<rect x="1.5" y="1.5" width="8" height="8" rx="2" fill="#3C6FD8" stroke="#1B3F95"/><circle cx="4" cy="4" r=".9" fill="#fff"/>'
+               '<rect x="6.5" y="6.5" width="8" height="8" rx="2" fill="#F7C83C" stroke="#A87A10"/><circle cx="12" cy="12" r=".9" fill="#fff"/>',
+    "container": '<rect x="1.5" y="4" width="13" height="8.5" rx=".6" fill="url(#gB)" stroke="#1B3F95"/><path d="M4 5.8v5M6.7 5.8v5M9.3 5.8v5M12 5.8v5" stroke="#1B3F95"/>',
+    "clock": '<circle cx="8" cy="8" r="6.5" fill="url(#gW)" stroke="#5F5D55"/><path d="M8 4v4l3 2" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round"/>',
+    "envelope": '<rect x="1.5" y="3.5" width="13" height="9" rx="1" fill="url(#gW)" stroke="#5F5D55"/><path d="M1.8 4l6.2 5 6.2-5" fill="none" stroke="#5F5D55"/>',
+    "doc": page('<path d="M5 7h6M5 9h6M5 11h6M5 13h3.5" stroke="#3E7BE0" stroke-width="1.1"/>'),
+    "log": page('<path d="M5 7h6M5 9h4.5M5 11h6M5 13h3.5" stroke="#F29A1E" stroke-width="1.1"/>'),
+    "sheet": page('<rect x="5" y="6.5" width="6" height="6.5" fill="#C8F5A8" stroke="#16761A" stroke-width=".8"/><path d="M5 8.7h6M5 10.9h6M7 6.5v6.5M9 6.5v6.5" stroke="#16761A" stroke-width=".6"/>'),
+    "worddoc": page('<rect x="4.5" y="6.3" width="7" height="2.2" fill="#3E7BE0"/><path d="M5 10h6M5 12h5" stroke="#8FA3D6"/>'),
+    "pdf": page('<rect x="4.3" y="8" width="7.4" height="4.5" rx=".8" fill="#E0461B"/><path d="M5.5 9.5h5M5.5 11h3.5" stroke="#fff" stroke-width=".9"/>'),
+    "hook": stroke2("M9 1.8v7.7a3 3 0 0 1-6 0V8", "#C9C6BA", "#5F5D55", 1.8) + '<circle cx="9" cy="2.3" r="1.5" fill="url(#gO)" stroke="#8B4A00"/>',
+    "check": ball("G") + '<path d="M5 8.2l2 2 4-4.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    "gearB": gear("B"), "gearO": gear("O"),
+})
+
+
+def emblem(name: str) -> str:
+    """Return an icon shrunk to the lower right quarter, as a folder badge."""
+    return f'<g transform="translate(4.8 4.8) scale(.7)" stroke-width="1.4">{ICONS[name]}</g>'
+
+
+def on_page(name: str) -> str:
+    return page(f'<g transform="translate(4.3 6) scale(.47)" stroke-width="2">{ICONS[name]}</g>')
+
+
+# folder badge -> folder names, matched lowercase
+FOLDERS = {
+    "db": "db database databases repository repositories repo repos dao crud sql persistence",
+    "data": "data datasets dataset fixtures seeds seed dumps",
+    "chip": "core kernel engine internal common shared domain",
+    "code": "src source sources lib libs app apps pkg",
+    "cube": "models model entities entity orm",
+    "braces": "schemas schema dto dtos types typings interfaces contracts serializers",
+    "globe": "api apis routes routers router endpoints web http www public static i18n locales locale lang",
+    "gearB": "services service providers handlers controllers usecases use_cases",
+    "settings": "config configs configuration conf settings .vscode .idea .claude .platform .config",
+    "wrench": "utils util helpers helper tools tooling misc support",
+    "picture": "assets images img imgs media icons fonts resources res",
+    "terminal": "scripts script bin cli commands command",
+    "window": "templates template views view ui components layouts pages frontend widgets screens",
+    "migrate": "migrations migration alembic versions upgrades",
+    "lock": "auth authentication authorization security permissions secrets certs keys",
+    "branch": ".git .github .gitlab .husky",
+    "packages": "node_modules vendor packages dist build target out deps site-packages",
+    "log": "logs log reports coverage htmlcov",
+    "doc": "docs doc documentation wiki guides openspec",
+    "bubble": "messages notifications notification chat",
+    "sparkle": "ai ml llm agents agent prompts skills superpowers",
+    "bolt": "events signals middleware middlewares listeners subscribers",
+    "hook": "hooks",
+    "notebook": "notebooks notebook jupyter",
+    "pybadge": ".venv venv env virtualenv __pycache__ python",
+    "container": "docker .docker deploy deployment infra k8s kubernetes helm terraform ops",
+    "clock": "workers worker jobs tasks celery cron schedulers queue queues",
+    "envelope": "email emails mail mailers",
+    "check": "tests test __tests__ spec specs e2e integration unit testing mocks fakes",
+}
+FOLDER_COLOR = {"check": "G", "code": "B", "pybadge": "B"}
+for badge, names in FOLDERS.items():
+    ICONS[f"folder_{badge}"] = folder(FOLDER_COLOR.get(badge, "Y")) + emblem("class" if badge == "cube" else badge)
+
+# file icon -> exact names or extensions (with a leading dot), matched lowercase
+FILES = {
+    "python": ".py .pyi .pyw", "markdown": ".md .markdown .rst", "json": ".json .jsonc .json5",
+    "yaml": ".yaml .yml", "config": ".toml .ini .cfg .conf .env .properties .editorconfig .python-version",
+    "text": ".txt", "html": ".html .htm .jinja .j2", "xml": ".xml .svg",
+    "worddoc": ".doc .docx .odt .rtf", "sheet": ".xls .xlsx .csv .tsv .ods", "pdf": ".pdf",
+    "file_db": ".sql .sqlite .db", "file_terminal": ".sh .bash .ps1 .bat .cmd makefile",
+    "file_lock": ".lock poetry.lock uv.lock", "log": ".log", "file_picture": ".png .jpg .jpeg .gif .ico .webp .bmp",
+    "file_container": "dockerfile docker-compose.yml docker-compose.yaml compose.yml compose.yaml .dockerignore",
+    "file_branch": ".gitignore .gitattributes .gitmodules", "notebook": ".ipynb",
+}
+for name in ("db", "terminal", "lock", "picture", "container", "branch"):
+    ICONS[f"file_{name}"] = on_page(name)
+
 
 PY = "/icons/com/jetbrains/pythonCore/python/expui"
 _both = lambda sub, names: {f"{pre}{sub}/{n}.svg": icon for pre in ("/", "/expui/") for n, icon in names.items()}

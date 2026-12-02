@@ -15,7 +15,7 @@ from xml.etree import ElementTree as ET
 
 from icons import FILES, FOLDERS, ICONS, MAPPING, svg
 
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 ROOT = Path(__file__).parent
 OUT = ROOT / "build"
 
@@ -71,7 +71,11 @@ def ui_keys(p: dict) -> dict:
         **{f"RecentProject.Color{i}.MainToolbarGradientStart": p["title"] for i in range(1, 10)},
         "MainWindow.background": p["face"], "Panel.background": p["face"], "SidePanel.background": p["pane"],
         "ToolWindow.background": p["pane"], "ToolWindow.Header.background": p["pane_head"],
-        "ToolWindow.Header.inactiveBackground": p["pane"], "ToolWindow.Stripe.background": p["face"],
+        "ToolWindow.Header.inactiveBackground": p["pane"], "ToolWindow.Stripe.background": p["pane_head"],
+        "ToolWindow.Stripe.borderColor": p["frame"], "ToolWindow.Stripe.separatorColor": p["frame"],
+        "ToolWindow.Button.selectedBackground": p["sel"], "ToolWindow.Button.hoverBackground": p["hover"],
+        "ToolWindow.Button.selectedForeground": white, "ToolWindow.borderColor": p["frame"],
+        "ToolWindow.Header.borderColor": p["frame"],
         "ToolWindow.HeaderTab.underlineColor": p["gold"],
         "Tree.background": p["pane"], "Tree.selectionBackground": p["sel"], "Tree.selectionForeground": white,
         "Tree.selectionInactiveBackground": p["sel_off"],
@@ -79,6 +83,10 @@ def ui_keys(p: dict) -> dict:
         "EditorTabs.underlineColor": p["gold"], "EditorTabs.inactiveUnderlineColor": p["border"],
         "EditorTabs.underlineHeight": 3, "EditorTabs.hoverBackground": p["hover"],
         "EditorTabs.borderColor": p["border"],
+        # the New UI parent rounds the underline (arc 4) and fades inactive tabs, the mock wants flat square tabs
+        "EditorTabs.underlineArc": 0, "EditorTabs.unselectedAlpha": 1.0, "EditorTabs.unselectedBlend": 1.0,
+        "EditorTabs.underTabsBorderColor": p["border"], "EditorTabs.underlinedBorderColor": p["border"],
+        "EditorTabs.inactiveUnderlinedTabBackground": p["editor"], "EditorTabs.tabInsets": "-4,10,-4,10",
         "DefaultTabs.underlineColor": p["gold"], "DefaultTabs.underlineHeight": 3,
         "Button.startBackground": p["btn1"], "Button.endBackground": p["btn2"],
         "Button.startBorderColor": p["btn_border"], "Button.endBorderColor": p["btn_border"],

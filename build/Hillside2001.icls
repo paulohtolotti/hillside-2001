@@ -1,0 +1,251 @@
+<?xml version="1.0" ?>
+<scheme name="Hillside 2001" version="142" parent_scheme="Default">
+  <colors>
+    <option name="CARET_COLOR" value="000000"/>
+    <option name="CARET_ROW_COLOR" value="fff7d1"/>
+    <option name="GUTTER_BACKGROUND" value="f5f4ea"/>
+    <option name="LINE_NUMBERS_COLOR" value="8c8a7e"/>
+    <option name="LINE_NUMBER_ON_CARET_ROW_COLOR" value="1a1a1a"/>
+    <option name="SELECTION_BACKGROUND" value="316ac5"/>
+    <option name="SELECTION_FOREGROUND" value="ffffff"/>
+    <option name="INDENT_GUIDE" value="e4e1d3"/>
+    <option name="SELECTED_INDENT_GUIDE" value="8c8a7e"/>
+    <option name="RIGHT_MARGIN_COLOR" value="e4e1d3"/>
+    <option name="TEARLINE_COLOR" value="e4e1d3"/>
+    <option name="SELECTED_TEARLINE_COLOR" value="8c8a7e"/>
+    <option name="METHOD_SEPARATORS_COLOR" value="e4e1d3"/>
+    <option name="WHITESPACES" value="e4e1d3"/>
+    <option name="CONSOLE_BACKGROUND_KEY" value="000000"/>
+    <option name="ADDED_LINES_COLOR" value="2fb12f"/>
+    <option name="MODIFIED_LINES_COLOR" value="7ba2e7"/>
+    <option name="DELETED_LINES_COLOR" value="8c8a7e"/>
+    <option name="DOCUMENTATION_COLOR" value="ffffe1"/>
+    <option name="INFORMATION_HINT" value="ffffe1"/>
+    <option name="QUESTION_HINT" value="ffffe1"/>
+    <option name="LOOKUP_COLOR" value="ffffff"/>
+  </colors>
+  <attributes>
+    <option name="TEXT">
+      <value>
+        <option name="FOREGROUND" value="1a1a1a"/>
+        <option name="BACKGROUND" value="ffffff"/>
+      </value>
+    </option>
+    <option name="DEFAULT_KEYWORD">
+      <value>
+        <option name="FOREGROUND" value="0046d5"/>
+        <option name="FONT_TYPE" value="1"/>
+      </value>
+    </option>
+    <option name="DEFAULT_STRING">
+      <value>
+        <option name="FOREGROUND" value="2a7d1c"/>
+      </value>
+    </option>
+    <option name="DEFAULT_VALID_STRING_ESCAPE">
+      <value>
+        <option name="FOREGROUND" value="c45a00"/>
+        <option name="FONT_TYPE" value="1"/>
+      </value>
+    </option>
+    <option name="DEFAULT_NUMBER">
+      <value>
+        <option name="FOREGROUND" value="c45a00"/>
+      </value>
+    </option>
+    <option name="DEFAULT_LINE_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="7a7a5c"/>
+        <option name="FONT_TYPE" value="2"/>
+      </value>
+    </option>
+    <option name="DEFAULT_BLOCK_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="7a7a5c"/>
+        <option name="FONT_TYPE" value="2"/>
+      </value>
+    </option>
+    <option name="DEFAULT_DOC_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="3c7a3c"/>
+        <option name="FONT_TYPE" value="2"/>
+      </value>
+    </option>
+    <option name="DEFAULT_METADATA">
+      <value>
+        <option name="FOREGROUND" value="9b3fb5"/>
+      </value>
+    </option>
+    <option name="DEFAULT_PREDEFINED_SYMBOL">
+      <value>
+        <option name="FOREGROUND" value="00838f"/>
+      </value>
+    </option>
+    <option name="DEFAULT_FUNCTION_DECLARATION">
+      <value>
+        <option name="FOREGROUND" value="003c8f"/>
+        <option name="FONT_TYPE" value="1"/>
+      </value>
+    </option>
+    <option name="DEFAULT_CLASS_NAME">
+      <value>
+        <option name="FOREGROUND" value="8b4a00"/>
+        <option name="FONT_TYPE" value="1"/>
+      </value>
+    </option>
+    <option name="DEFAULT_IDENTIFIER">
+      <value>
+        <option name="FOREGROUND" value="1a1a1a"/>
+      </value>
+    </option>
+    <option name="DEFAULT_CONSTANT">
+      <value>
+        <option name="FOREGROUND" value="c45a00"/>
+      </value>
+    </option>
+    <option name="PY.KEYWORD">
+      <value>
+        <option name="FOREGROUND" value="0046d5"/>
+        <option name="FONT_TYPE" value="1"/>
+      </value>
+    </option>
+    <option name="PY.DOC_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="3c7a3c"/>
+        <option name="FONT_TYPE" value="2"/>
+      </value>
+    </option>
+    <option name="PY.DECORATOR">
+      <value>
+        <option name="FOREGROUND" value="9b3fb5"/>
+      </value>
+    </option>
+    <option name="PY.BUILTIN_NAME">
+      <value>
+        <option name="FOREGROUND" value="00838f"/>
+      </value>
+    </option>
+    <option name="PY.SELF_PARAMETER">
+      <value>
+        <option name="FOREGROUND" value="a0429c"/>
+        <option name="FONT_TYPE" value="2"/>
+      </value>
+    </option>
+    <option name="PY.FUNC_DEFINITION">
+      <value>
+        <option name="FOREGROUND" value="003c8f"/>
+        <option name="FONT_TYPE" value="1"/>
+      </value>
+    </option>
+    <option name="PY.CLASS_DEFINITION">
+      <value>
+        <option name="FOREGROUND" value="8b4a00"/>
+        <option name="FONT_TYPE" value="1"/>
+      </value>
+    </option>
+    <option name="PY.PREDEFINED_DEFINITION">
+      <value>
+        <option name="FOREGROUND" value="003c8f"/>
+        <option name="FONT_TYPE" value="1"/>
+      </value>
+    </option>
+    <option name="PY.PREDEFINED_USAGE">
+      <value>
+        <option name="FOREGROUND" value="00838f"/>
+      </value>
+    </option>
+    <option name="PY.KEYWORD_ARGUMENT">
+      <value>
+        <option name="FOREGROUND" value="a0429c"/>
+      </value>
+    </option>
+    <option name="CONSOLE_NORMAL_OUTPUT">
+      <value>
+        <option name="FOREGROUND" value="c0c0c0"/>
+      </value>
+    </option>
+    <option name="CONSOLE_ERROR_OUTPUT">
+      <value>
+        <option name="FOREGROUND" value="ff6b4a"/>
+      </value>
+    </option>
+    <option name="CONSOLE_SYSTEM_OUTPUT">
+      <value>
+        <option name="FOREGROUND" value="8fb4ff"/>
+      </value>
+    </option>
+    <option name="CONSOLE_USER_INPUT">
+      <value>
+        <option name="FOREGROUND" value="2fd12f"/>
+      </value>
+    </option>
+    <option name="BREAKPOINT_ATTRIBUTES">
+      <value>
+        <option name="BACKGROUND" value="fbe3dc"/>
+      </value>
+    </option>
+    <option name="EXECUTIONPOINT_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="ffffff"/>
+        <option name="BACKGROUND" value="316ac5"/>
+      </value>
+    </option>
+    <option name="ERRORS_ATTRIBUTES">
+      <value>
+        <option name="EFFECT_COLOR" value="e0461b"/>
+        <option name="EFFECT_TYPE" value="2"/>
+      </value>
+    </option>
+    <option name="WARNING_ATTRIBUTES">
+      <value>
+        <option name="EFFECT_COLOR" value="e8b800"/>
+        <option name="EFFECT_TYPE" value="2"/>
+      </value>
+    </option>
+    <option name="TYPO">
+      <value>
+        <option name="EFFECT_COLOR" value="2fb12f"/>
+        <option name="EFFECT_TYPE" value="2"/>
+      </value>
+    </option>
+    <option name="SEARCH_RESULT_ATTRIBUTES">
+      <value>
+        <option name="BACKGROUND" value="ffe27a"/>
+      </value>
+    </option>
+    <option name="TEXT_SEARCH_RESULT_ATTRIBUTES">
+      <value>
+        <option name="BACKGROUND" value="ffe27a"/>
+      </value>
+    </option>
+    <option name="IDENTIFIER_UNDER_CARET_ATTRIBUTES">
+      <value>
+        <option name="BACKGROUND" value="e4ecfb"/>
+      </value>
+    </option>
+    <option name="WRITE_IDENTIFIER_UNDER_CARET_ATTRIBUTES">
+      <value>
+        <option name="BACKGROUND" value="fce3c4"/>
+      </value>
+    </option>
+    <option name="MATCHED_BRACE_ATTRIBUTES">
+      <value>
+        <option name="BACKGROUND" value="e4ecfb"/>
+        <option name="FONT_TYPE" value="1"/>
+      </value>
+    </option>
+    <option name="HYPERLINK_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="0046d5"/>
+        <option name="EFFECT_COLOR" value="0046d5"/>
+        <option name="EFFECT_TYPE" value="1"/>
+      </value>
+    </option>
+    <option name="TODO_DEFAULT_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="c45a00"/>
+        <option name="FONT_TYPE" value="3"/>
+      </value>
+    </option>
+  </attributes>
+</scheme>

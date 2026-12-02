@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hillside 2001 Preview</title>
+<style>
+/* VOICE everyday, playful nostalgia for an early 2000s desktop
+   IDEA the page is a retro desktop at day or at night: sky and hill, chunky blue window chrome, a dialog
+   PICTURE a full PyCharm style IDE window on the desktop, showing the chosen variant on real Python
+   COLOUR day: sky blue, hill green, beige face, white editor. night: midnight sky, warm charcoal face, navy editor, gold caret
+   TYPE Tahoma / Trebuchet MS for chrome, Lucida Console for code
+   LAYOUT title and Day/Night switch in the sky, IDE window below, palette dialog after; panels stack on phones */
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{
+--sky1:#3E7BE0;--sky2:#A9D0F7;--hill1:#72C84B;--hill2:#2E8B1F;--cloud:#fff;--stars:0;
+--face:#ECE9D8;--ink:#1a1a1a;--hi:#fff;--sh:#ACA899;--tool1:#FBFBF8;--tool2:#E3E0D0;--muted:#555;
+--tbg:linear-gradient(#0997FF,#0053EE 8%,#0050EE 40%,#06F 88%,#005BFF 95%,#003DD7);--frame:#0831D9;
+--pane1:#7BA2E7;--pane2:#6375D6;--ph1:#fff;--ph2:#C6D3F7;--phT:#215DC6;--pb:#D6DFF7;
+--edbg:#fff;--gut:#F5F4EA;--gutL:#D4D0C8;--lnum:#8C8A7E;--text:#1a1a1a;--cur:#FFF7D1;--bpl:#FBE3DC;--sel:#316AC5;--caret:#000;
+--tab1:#fff;--tab2:#ECEBE5;--tabB:#919B9C;--field:#fff;--fieldB:#7F9DB9;
+--btn1:#fff;--btn2:#ECEBE6;--btn3:#D6D0C5;--btnB:#003C74;--row:#DDD9C3;--gb:#D0D0BF;--leg:#0046D5;
+--task1:#3168D5;--task2:#245EDC;--task3:#1941A5;--tray:#0F8FEB;--taskBtn:#1E52B7;
+--k:#0046D5;--s:#2A7D1C;--d:#3C7A3C;--n:#C45A00;--c:#7A7A5C;--at:#9B3FB5;--b:#00838F;--sf:#A0429C;--fn:#003C8F;--cl:#8B4A00;
+color-scheme:light;background:var(--hill2);color:var(--ink);font:14px/1.45 Tahoma,Verdana,"Segoe UI",sans-serif;overflow-x:clip}
+body[data-v=night]{
+--sky1:#06102A;--sky2:#1F3A75;--hill1:#2B5E33;--hill2:#0E2A16;--cloud:#8FA3D6;--stars:1;
+--face:#2F2D28;--ink:#E6E3D3;--hi:#4A473F;--sh:#1A1915;--tool1:#3B3933;--tool2:#2A2824;--muted:#B9B5A3;
+--tbg:linear-gradient(#3A6BD8,#163FA8 8%,#12379A 40%,#1C4BC2 88%,#1A47B8 95%,#0C2A7A);--frame:#0C2A7A;
+--pane1:#2A3B6B;--pane2:#1C2650;--ph1:#3C5290;--ph2:#22305E;--phT:#DCE7FF;--pb:#1A2340;
+--edbg:#121A2E;--gut:#172038;--gutL:#26304D;--lnum:#5F7096;--text:#E6E3D3;--cur:#1D2944;--bpl:#3B1F27;--sel:#316AC5;--caret:#FFC83C;
+--tab1:#3B3933;--tab2:#2C2A25;--tabB:#1A1915;--field:#1E1C18;--fieldB:#5F7096;
+--btn1:#4A473F;--btn2:#3A3832;--btn3:#2C2A25;--btnB:#6E8BD8;--row:#3E3B34;--gb:#4A473F;--leg:#8FB4FF;
+--task1:#1F43A0;--task2:#173A8E;--task3:#0E2560;--tray:#0B4F9E;--taskBtn:#122F78;
+--k:#5C9DFF;--s:#7FD45A;--d:#6DB56A;--n:#FFA94D;--c:#8A9078;--at:#D08CFF;--b:#4FD1D9;--sf:#E38BDE;--fn:#8FC1FF;--cl:#FFC83C;
+color-scheme:dark}
+.desk{position:relative;padding:28px max(4vw,16px) 0;isolation:isolate}
+.scene{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.scene .stars{opacity:var(--stars);transition:opacity .6s}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start;justify-content:space-between;max-width:1240px;margin:0 auto}
+h1{margin:0;color:#fff;font:bold clamp(32px,5vw,48px)/1.05 "Trebuchet MS",Tahoma,sans-serif;letter-spacing:-.02em;text-shadow:1px 2px 3px rgba(0,0,0,.55)}
+.lede{color:#fff;max-width:60ch;margin:8px 0 22px;font-size:16px;text-shadow:1px 1px 2px rgba(0,0,0,.7)}
+.seg{display:flex;padding:3px;gap:3px;border-radius:6px;background:var(--face);border:2px solid var(--frame);box-shadow:3px 4px 0 rgba(0,0,0,.25)}
+.seg button{min-width:96px}
+.seg button[aria-pressed=true]{background:var(--sel);color:#fff;border-color:#0A246A;box-shadow:inset 1px 1px 3px rgba(0,0,0,.4)}
+.win{max-width:1240px;margin:0 auto;background:var(--face);border:3px solid var(--frame);border-top:0;border-radius:9px 9px 0 0;box-shadow:4px 6px 0 rgba(0,0,0,.25);overflow:hidden}
+.tb{display:flex;align-items:center;gap:8px;height:30px;padding:0 5px 0 8px;color:#fff;font:bold 13px "Trebuchet MS",Tahoma,sans-serif;text-shadow:1px 1px #0F1089;background:var(--tbg)}
+.tb .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb i{width:16px;height:16px;border-radius:3px;background:linear-gradient(135deg,#FFE27A,#F7A600);border:1px solid #fff8}
+.cb{display:inline-grid;place-items:center;width:22px;height:22px;border:1px solid #fff;border-radius:3px;color:#fff;font:bold 13px Tahoma,sans-serif;background:radial-gradient(circle at 30% 25%,#5C96FF,#2663E0 70%)}
+.cb.x{background:radial-gradient(circle at 30% 25%,#F09878,#E0461B 70%)}
+.menu{display:flex;flex-wrap:wrap;gap:2px 12px;padding:3px 8px;border-bottom:1px solid var(--hi);font-size:13px}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:4px 8px;border-top:1px solid var(--gutL);border-bottom:1px solid var(--sh);background:linear-gradient(var(--tool1),var(--tool2))}
+.ic{width:26px;height:24px;border-radius:3px;display:grid;place-items:center}
+.sep{width:1px;height:20px;background:var(--sh);margin:0 4px}
+.cfg{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px}
+.sel{background:var(--field);border:1px solid var(--fieldB);padding:2px 22px 2px 6px;position:relative;white-space:nowrap}
+.sel::after{content:"▾";position:absolute;right:2px;top:0;bottom:0;width:16px;display:grid;place-items:center;color:#fff;background:linear-gradient(#B9D1FA,#6E95E8);border-radius:2px}
+.body{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:440px}
+.pane{background:linear-gradient(var(--pane1),var(--pane2));padding:10px}
+.grp{border-radius:4px 4px 0 0;overflow:hidden;margin-bottom:10px}
+.grp h3{margin:0;padding:5px 10px;font-size:12px;color:var(--phT);background:linear-gradient(90deg,var(--ph1),var(--ph2))}
+.grp ul{margin:0;padding:6px 8px;list-style:none;background:var(--pb);font-size:12px}
+.grp li{padding:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grp li.on{background:var(--sel);color:#fff;margin:0 -4px;padding:2px 4px}
+.fo,.py,.tx{display:inline-block;width:12px;height:10px;margin-right:5px;vertical-align:-1px}
+.fo{background:#F7D16A;border:1px solid #B5891C;border-radius:1px}
+.py{background:linear-gradient(#3C6FD8 50%,#F7C83C 50%);border-radius:2px}
+.tx{background:#fff;border:1px solid #888}
+.ed{display:flex;flex-direction:column;background:var(--edbg);border-left:1px solid var(--sh)}
+.tabs{display:flex;gap:2px;padding:4px 4px 0;background:var(--face);border-bottom:1px solid var(--tabB);overflow-x:auto}
+.tab{padding:4px 12px;font-size:12px;white-space:nowrap;border:1px solid var(--tabB);border-bottom:0;border-radius:3px 3px 0 0;background:linear-gradient(var(--tab1),var(--tab2))}
+.tab.on{background:var(--edbg);color:var(--text);box-shadow:inset 0 3px #FFC83C;position:relative;top:1px;font-weight:bold}
+.code{flex:1;overflow-x:auto;font:13px/20px "Lucida Console","Courier New",monospace;background:var(--edbg)}
+.ln{display:grid;grid-template-columns:52px max-content;min-width:100%}
+.g{background:var(--gut);border-right:1px solid var(--gutL);color:var(--lnum);text-align:right;padding-right:8px;position:relative}
+.l{padding:0 16px 0 10px;white-space:pre;color:var(--text)}
+.cur .l,.cur .g{background:var(--cur)}
+.bp .l{background:var(--bpl)}
+.bp .g::before,.run .g::before{content:"";position:absolute;left:5px;top:5px;width:10px;height:10px}
+.bp .g::before{border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF9A7A,#D52A00)}
+.run .g::before{width:0;height:0;border:6px solid transparent;border-left:9px solid #2FB12F;top:4px;left:8px}
+.caret{border-left:2px solid var(--caret);margin-left:-1px;animation:blink 1s steps(1) infinite}
+.k{color:var(--k);font-weight:bold}.s{color:var(--s)}.d{color:var(--d);font-style:italic}.n{color:var(--n)}.c{color:var(--c);font-style:italic}.at{color:var(--at)}.b{color:var(--b)}.sf{color:var(--sf);font-style:italic}.fn{color:var(--fn);font-weight:bold}.cl{color:var(--cl);font-weight:bold}
+.hl{background:var(--sel);color:#fff}
+.out{border-top:3px solid var(--face);background:#000;color:#C0C0C0;font:12px/18px "Lucida Console","Courier New",monospace;padding:6px 10px;overflow-x:auto;white-space:pre}
+.out b{color:#2FD12F;font-weight:normal}
+.otb{display:flex;gap:6px;align-items:center;padding:3px 8px;font-size:12px;font-weight:bold;color:#fff;background:linear-gradient(90deg,#0A246A,#6E95E8)}
+.status{display:flex;flex-wrap:wrap;gap:3px;padding:3px;font-size:12px;border-top:1px solid var(--hi)}
+.status span{padding:1px 8px;border:1px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh);white-space:nowrap}
+.prog{flex:0 1 160px;height:16px;padding:2px;border:1px solid #686868;border-radius:3px;background:var(--field);overflow:hidden}
+.prog div{height:100%;width:60%;background:repeating-linear-gradient(90deg,#2FB12F 0 7px,transparent 7px 9px);animation:march 2.4s linear infinite}
+.taskbar{display:flex;align-items:center;gap:10px;margin:28px calc(-1*max(4vw,16px)) 0;height:34px;padding-right:12px;background:linear-gradient(var(--task1),var(--task2) 10%,var(--task2) 80%,var(--task3));border-top:1px solid #5C8DEE}
+.go{display:flex;align-items:center;gap:6px;height:100%;padding:0 18px 0 12px;color:#fff;font:bold italic 16px "Trebuchet MS",Tahoma,sans-serif;text-shadow:1px 1px 2px #0006;border-radius:0 12px 12px 0;background:linear-gradient(#3C9B3C,#2E8B2E 50%,#257A25)}
+.go::before{content:"";border:6px solid transparent;border-left:10px solid #fff;margin-right:-4px}
+.task{color:#fff;font-size:12px;padding:5px 12px;border-radius:3px;background:var(--taskBtn);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tray{margin-left:auto;color:#fff;font-size:12px;padding:0 12px;height:100%;display:flex;align-items:center;background:var(--tray);border-left:1px solid #10259F;white-space:nowrap}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.inner{padding:16px clamp(12px,2vw,22px) 20px}
+.inner p{margin:0 0 14px;font-size:15px;max-width:75ch}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+fieldset{margin:0;border:1px solid var(--gb);border-radius:4px;padding:6px 10px 10px}
+legend{color:var(--leg);padding:0 4px}
+.row{display:grid;grid-template-columns:22px 9em 6.2em minmax(0,1fr);gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--row)}
+.row:last-child{border-bottom:0}
+.sw{width:22px;height:22px;border:1px solid #686868;box-shadow:inset 0 0 0 1px #fff}
+.hex{font:12px "Lucida Console",monospace;color:var(--muted)}
+.smp{font:13px "Lucida Console",monospace;background:var(--edbg);color:var(--text);padding:2px 6px;border:1px solid var(--gutL);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center;margin-top:16px}
+.acts small{margin-right:auto;color:var(--muted);font-size:13px}
+button{font:13px Tahoma,Verdana,sans-serif;min-height:44px;min-width:110px;padding:0 14px;border:1px solid var(--btnB);border-radius:3px;background:linear-gradient(var(--btn1),var(--btn2) 85%,var(--btn3));color:var(--ink);cursor:pointer}
+button:hover{box-shadow:inset 0 0 0 2px #F8B330}
+button:focus-visible{outline:1px dotted currentColor;outline-offset:-5px}
+@keyframes blink{50%{border-color:transparent}}
+@keyframes march{from{transform:translateX(-100%)}to{transform:translateX(170%)}}
+@media(prefers-reduced-motion:reduce){.caret,.prog div{animation:none}}
+@media(max-width:760px){.body{grid-template-columns:minmax(0,1fr)}.pane{display:none}.cols{grid-template-columns:minmax(0,1fr)}.menu span:nth-child(n+7){display:none}.cfg{margin-left:0}}
+@media(max-width:600px){.row{grid-template-columns:22px minmax(0,1fr) auto}.smp{grid-column:2/-1}.status span:nth-child(n+3){display:none}.task{display:none}.seg button{min-width:80px}}
+</style>
+</head>
+<body data-v="night">
+<section class="desk">
+  <svg class="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+      <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--hill1)"/><stop offset="1" stop-color="var(--hill2)"/></linearGradient>
+      <g id="cl"><ellipse cx="0" cy="0" rx="70" ry="22"/><ellipse cx="-34" cy="-12" rx="38" ry="20"/><ellipse cx="22" cy="-18" rx="44" ry="26"/></g>
+    </defs>
+    <rect width="1200" height="800" fill="url(#sky)"/>
+    <g class="stars" fill="#fff" id="stars"></g>
+    <g fill="var(--cloud)" opacity=".7">
+      <use href="#cl" x="940" y="90"/><use href="#cl" x="620" y="60" opacity=".6"/><use href="#cl" x="180" y="250" opacity=".5"/>
+    </g>
+    <path d="M0 560 Q300 420 640 470 T1200 430 V800 H0Z" fill="var(--hill2)" opacity=".55"/>
+    <path d="M0 610 Q420 470 760 560 T1200 600 V800 H0Z" fill="url(#hill)"/>
+  </svg>
+
+  <div class="head">
+    <div><h1 id="name">Hillside 2001 Night</h1>
+    <p class="lede">The approved retro theme with a night variant: the same blue chrome on a warm charcoal face, a midnight navy editor and a gold caret.</p></div>
+    <div class="seg" role="group" aria-label="Theme variant"><button type="button" id="v-day" aria-pressed="false">Day</button><button type="button" id="v-night" aria-pressed="true">Night</button></div>
+  </div>
+
+  <div class="win" role="img" aria-label="Mock-up of the PyCharm IDE wearing the Hillside 2001 theme">
+    <div class="tb"><i></i><span class="t">hillside_demo · main.py</span><span class="cb">_</span><span class="cb">□</span><span class="cb x">×</span></div>
+    <div class="menu"><span>File</span><span>Edit</span><span>View</span><span>Navigate</span><span>Code</span><span>Refactor</span><span>Run</span><span>Tools</span><span>VCS</span><span>Window</span><span>Help</span></div>
+    <div class="tools">
+      <span class="ic"><svg width="18" height="16"><path d="M1 3h6l2 2h8v10H1z" fill="#F7D16A" stroke="#B5891C"/></svg></span>
+      <span class="ic"><svg width="16" height="16"><rect x="1" y="1" width="14" height="14" rx="1" fill="#3C6FD8" stroke="#1B3F95"/><rect x="4" y="2" width="8" height="5" fill="#fff"/><rect x="4" y="10" width="8" height="5" fill="#C9D6F2"/></svg></span>
+      <span class="sep"></span>
+      <span class="ic"><svg width="16" height="16"><path d="M4 9a5 5 0 1 1 2 4" fill="none" stroke="#3E80F0" stroke-width="2"/><path d="M1 7l3 3 3-3z" fill="#3E80F0"/></svg></span>
+      <span class="ic"><svg width="16" height="16"><path d="M12 9a5 5 0 1 0-2 4" fill="none" stroke="#3E80F0" stroke-width="2"/><path d="M15 7l-3 3-3-3z" fill="#3E80F0"/></svg></span>
+      <span class="sep"></span>
+      <div class="cfg"><span class="sel">main</span>
+        <span class="ic"><svg width="16" height="16"><path d="M3 1l12 7-12 7z" fill="#2FB12F" stroke="#16761A"/></svg></span>
+        <span class="ic"><svg width="16" height="16"><ellipse cx="8" cy="9" rx="5" ry="6" fill="#7BA2E7" stroke="#215DC6"/><path d="M8 3v12M3 9h10" stroke="#215DC6"/></svg></span>
+        <span class="ic"><svg width="16" height="16"><rect x="2" y="2" width="12" height="12" rx="2" fill="#E0461B" stroke="#9E2A0B"/></svg></span></div>
+    </div>
+    <div class="body">
+      <aside class="pane">
+        <div class="grp"><h3>Project</h3><ul>
+          <li><b class="fo"></b>hillside_demo</li><li>&nbsp;&nbsp;<b class="fo"></b>assets</li><li class="on">&nbsp;&nbsp;<b class="py"></b>main.py</li><li>&nbsp;&nbsp;<b class="py"></b>wallpaper.py</li><li>&nbsp;&nbsp;<b class="tx"></b>requirements.txt</li><li>&nbsp;&nbsp;<b class="tx"></b>README.md</li></ul></div>
+        <div class="grp"><h3>Structure</h3><ul><li>Wallpaper</li><li>&nbsp;&nbsp;aspect()</li><li>boot()</li></ul></div>
+        <div class="grp"><h3>Git</h3><ul><li>main · 2 changes</li></ul></div>
+      </aside>
+      <div class="ed">
+        <div class="tabs"><span class="tab on">main.py</span><span class="tab">wallpaper.py</span><span class="tab">README.md</span></div>
+        <div class="code" id="code"></div>
+        <div class="otb">▶ Run: main</div>
+        <div class="out">C:\Python312\python.exe C:\projects\hillside_demo\main.py
+Welcome, Hillside!
+
+<b>Process finished with exit code 0</b></div>
+      </div>
+    </div>
+    <div class="status"><span>Indexing project…</span><div class="prog"><div></div></div><span>14:9</span><span>CRLF</span><span>UTF-8</span><span>Python 3.12</span></div>
+  </div>
+
+  <div class="taskbar"><span class="go">Run</span><span class="task">hillside_demo · main.py</span><span class="tray" id="clock">11:42 PM</span></div>
+</section>
+
+<section class="band">
+  <div class="win">
+    <div class="tb"><i></i><span class="t" id="dlgT">Theme properties: Hillside 2001 Night</span><span class="cb x">×</span></div>
+    <div class="inner">
+      <p id="note"></p>
+      <div class="cols">
+        <fieldset><legend>Editor syntax</legend><div id="syn"></div></fieldset>
+        <fieldset><legend>Interface</legend><div id="ui"></div></fieldset>
+      </div>
+      <div class="acts"><small>Project, code and console output are sample content for the preview.</small><button id="copy" type="button">Copy palette</button></div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const SRC=`import asyncio
+from dataclasses import dataclass, field
+
+# Desktop wallpaper settings, circa 2001
+@dataclass
+class Wallpaper:
+    """A rolling green hill under a blue sky."""
+    name: str = "Hillside"
+    width: int = 1024
+    height: int = 768
+    tags: list[str] = field(default_factory=list)
+
+    def aspect(self) -> float:
+        return round(self.width / self.height, 2)
+
+
+async def boot(sound: bool = True) -> str:
+    await asyncio.sleep(0.5)  # wait for the chime
+    if not sound:
+        return "Welcome"
+    return f"Welcome, {Wallpaper().name}!"
+
+
+print(asyncio.run(boot()))`;
+const KW=new Set('import from as def class return if elif else for in while with try except finally raise yield async await lambda not and or is pass None True False'.split(' '));
+const BI=new Set('print len range round list str int float bool dict field sorted'.split(' '));
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RX=/(#.*$)|("""[^]*?"""|[fr]?"[^"]*"|[fr]?'[^']*')|(@\w+)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)|(\s+|[^\s\w])/g;
+const hl=line=>{let out='',prev='',m;RX.lastIndex=0;
+  while((m=RX.exec(line))){const t=m[0];let c='';
+    if(m[1])c='c';else if(m[2])c=t.startsWith('"""')?'d':'s';else if(m[3])c='at';else if(m[4])c='n';
+    else if(m[5])c=prev==='def'?'fn':prev==='class'?'cl':t==='self'?'sf':KW.has(t)?'k':BI.has(t)?'b':'';
+    if(m[5]==='aspect'&&prev==='def')c='fn hl';
+    out+=c?`<span class="${c}">${esc(t)}</span>`:esc(t);if(!/^\s+$/.test(t))prev=t}
+  return out};
+const flag=i=>i===13?'cur':i===17?'bp':i===23?'run':'';
+document.getElementById('code').innerHTML=SRC.split('\n').map((l,i)=>{let h=hl(l);if(i===13)h=h.replace('self</span>.width','self</span>.<span class="caret"></span>width');
+  return `<div class="ln ${flag(i)}"><span class="g">${i+1}</span><span class="l">${h||' '}</span></div>`}).join('');
+
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+document.getElementById('stars').innerHTML=Array.from({length:70},()=>`<circle cx="${(rnd()*1200).toFixed(0)}" cy="${(rnd()*420).toFixed(0)}" r="${(rnd()*1.6+.4).toFixed(1)}" opacity="${(rnd()*.6+.4).toFixed(2)}"/>`).join('');
+
+/* each row: name, day hex, night hex, class or description */
+const SYN=[['Default text','#1A1A1A','#E6E3D3','','name = value'],['Keyword','#0046D5','#5C9DFF','k','def class return'],['String','#2A7D1C','#7FD45A','s','"Hillside"'],['Docstring','#3C7A3C','#6DB56A','d','"""A rolling hill."""'],['Number','#C45A00','#FFA94D','n','1024  0.5'],['Comment','#7A7A5C','#8A9078','c','# circa 2001'],['Decorator','#9B3FB5','#D08CFF','at','@dataclass'],['Built-in','#00838F','#4FD1D9','b','print round str'],['Self','#A0429C','#E38BDE','sf','self'],['Function def','#003C8F','#8FC1FF','fn','aspect'],['Class def','#8B4A00','#FFC83C','cl','Wallpaper']];
+const UI=[['Title bar','#0058EE','#163FA8','Window and dialog headers'],['Window frame','#0831D9','#0C2A7A','Outer border'],['Dialog face','#ECE9D8','#2F2D28','Menus, toolbars, status bar'],['Task pane','#7BA2E7','#2A3B6B','Project tool window'],['Editor','#FFFFFF','#121A2E','Editor background'],['Gutter','#F5F4EA','#172038','Line numbers area'],['Active tab','#FFC83C','#FFC83C','Top edge of current tab'],['Selection','#316AC5','#316AC5','Editor and tree selection'],['Current line','#FFF7D1','#1D2944','Caret row'],['Caret','#000000','#FFC83C','Text cursor'],['Breakpoint','#FBE3DC','#3B1F27','Breakpoint row'],['Progress','#2FB12F','#2FB12F','Indexing, run arrow'],['Close / stop','#E0461B','#E0461B','Close button, stop'],['Console','#000000','#000000','Run output, text #C0C0C0']];
+const NOTE={day:'Every color in the window above. Keywords take the title bar blue, strings the hill green, and the selection keeps that classic deep highlight blue.',
+  night:'The night variant keeps the chrome identity and lifts every syntax color so it reads on navy. The selection blue, the gold tab edge and the black console stay the same in both variants, so switching feels like the same desktop after sunset.'};
+
+let v='night';
+const render=()=>{const i=v==='day'?1:2;
+  document.body.dataset.v=v;
+  const name='Hillside 2001'+(v==='night'?' Night':'');
+  document.getElementById('name').textContent=name;
+  document.getElementById('dlgT').textContent='Theme properties: '+name;
+  document.getElementById('clock').textContent=v==='night'?'11:42 PM':'10:42 AM';
+  document.getElementById('note').textContent=NOTE[v];
+  document.getElementById('v-day').setAttribute('aria-pressed',v==='day');
+  document.getElementById('v-night').setAttribute('aria-pressed',v==='night');
+  document.getElementById('syn').innerHTML=SYN.map(r=>`<div class="row"><span class="sw" style="background:${r[i]}"></span><span>${r[0]}</span><span class="hex">${r[i]}</span><span class="smp"><span class="${r[3]}">${esc(r[4])}</span></span></div>`).join('');
+  document.getElementById('ui').innerHTML=UI.map(r=>`<div class="row"><span class="sw" style="background:${r[i]}"></span><span>${r[0]}</span><span class="hex">${r[i]}</span><span class="smp" style="font-family:Tahoma,sans-serif">${esc(r[3])}</span></div>`).join('')};
+const pick=x=>{v=x;try{localStorage.setItem('hillside-v',x)}catch(e){}render()};
+try{const s=localStorage.getItem('hillside-v');if(s==='day'||s==='night')v=s}catch(e){}
+document.getElementById('v-day').addEventListener('click',()=>pick('day'));
+document.getElementById('v-night').addEventListener('click',()=>pick('night'));
+render();
+
+const btn=document.getElementById('copy');
+btn.addEventListener('click',async()=>{const i=v==='day'?1:2;
+  const data={variant:v,syntax:Object.fromEntries(SYN.map(r=>[r[0],r[i]])),ui:Object.fromEntries(UI.map(r=>[r[0],r[i]]))};
+  try{await navigator.clipboard.writeText(JSON.stringify(data,null,2));btn.textContent='Copied'}catch(e){btn.textContent='Copy blocked'}
+  setTimeout(()=>btn.textContent='Copy palette',1800)});
+}
+</script>
+</body>
+</html>
